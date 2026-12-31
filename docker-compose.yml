@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: horizon_postgres
+    environment:
+      POSTGRES_DB: horizon
+      POSTGRES_USER: horizon
+      POSTGRES_PASSWORD: horizon
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U horizon -d horizon"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  airflow:
+    build: .
+    container_name: horizon_airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__CORE__FERNET_KEY: "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
+      AIRFLOW__WEBSERVER__SECRET_KEY: "horizon-local-demo-secret"
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: horizon
+      PGUSER: horizon
+      PGPASSWORD: horizon
+      DBT_PROFILES_DIR: /opt/airflow/dbt
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./src:/opt/airflow/src
+      - ./dags:/opt/airflow/dags
+      - ./dbt:/opt/airflow/dbt
+      - ./data:/opt/airflow/data
+      - airflow_logs:/opt/airflow/logs
+    command: standalone
+
+volumes:
+  pgdata:
+
+  airflow_logs:

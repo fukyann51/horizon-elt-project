@@ -1,0 +1,3 @@
+client_id,full_name,birth_date,phone,email,registration_date
+C001,Иванова Анна,2005-11-15,+70000000001,anna@example.test,2025-03-01
+C002,Петров Иван,1998-06-20,+70000000002,ivan@example.test,2025-04-12

@@ -1,0 +1,12 @@
+horizon:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'postgres') }}"
+      user: "{{ env_var('PGUSER', 'horizon') }}"
+      password: "{{ env_var('PGPASSWORD', 'horizon') }}"
+      port: 5432
+      dbname: "{{ env_var('PGDATABASE', 'horizon') }}"
+      schema: dbt
+      threads: 4

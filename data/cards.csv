@@ -1,0 +1,3 @@
+card_id,client_id,card_number,issue_date,status
+CARD001,C001,900000000001,2025-03-02,active
+CARD002,C002,900000000002,2025-04-13,blocked
